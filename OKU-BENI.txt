@@ -13,9 +13,6 @@ PICKUPSAN WEB SİTESİ - KISA KULLANIM REHBERİ
    Dosyalar:
      index.html                 Ana sayfa
      kabinler.html              Tüm kabinler + karşılaştırma tablosu
-     pcs-q-panelvan.html        PCS-Q detay sayfası
-     pcs-c-camli.html           PCS-C detay sayfası
-     pcs-k-dolapli.html         PCS-K detay sayfası
      araclar.html               Araç listesi
      galeri.html                Foto galeri
      xxx-kabin.html             Her araç modeli için sayfa (ör. toyota-hilux-kabin.html)
@@ -80,3 +77,9 @@ GÜNCELLEME GÖRÜNMÜYORSA
 - Tarayıcılar css/js dosyalarını hafızada tutar. style.css veya main.js'i değiştirince
   tüm .html dosyalarında "?v=2" yazan yerleri bir artırın (ör. ?v=3). Ziyaretçiler
   yeni hali hemen görür.
+
+
+KABİN SERİLERİ
+- Ana sayfa ve kabinler.html: Family, Business Life, Premium, Basic serileri.
+- Fotoğraflar: images/seriler/<seri>/01.webp ve 01-k.webp.
+- Eski PCS-Q / PCS-C / PCS-K sayfaları kaldırıldı; eski adresler kabinler.html'e yönlenir.

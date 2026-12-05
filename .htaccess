@@ -9,9 +9,8 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Eski sitedeki adresleri yeni sayfalara yönlendir (Google sıralaması korunur)
 RedirectMatch 301 ^/index$ /
-RedirectMatch 301 ^/pickupsan-pcs-q-serisi/?$ /pcs-q-panelvan.html
-RedirectMatch 301 ^/pickupsan-pcs-c-serisi/?$ /pcs-c-camli.html
-RedirectMatch 301 ^/pickupsan-pcs-k-serisi/?$ /pcs-k-dolapli.html
+RedirectMatch 301 ^/pickupsan-pcs-[qck]-serisi/?$ /kabinler.html
+RedirectMatch 301 ^/pcs-(q-panelvan|c-camli|k-dolapli|k-kapali)\.html$ /kabinler.html
 RedirectMatch 301 ^/pickupsan-vizyon/?$ /hakkimizda.html#vizyon
 RedirectMatch 301 ^/pickupsan-misyon/?$ /hakkimizda.html#misyon
 RedirectMatch 301 ^/hakkimizda/?$ /hakkimizda.html
