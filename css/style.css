@@ -435,3 +435,25 @@ a.info-item:hover { border-color: var(--brand); }
 .mfilter .chip { flex: 1 0 auto; text-align: center; padding: 11px 14px; font-size: .9rem; white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1180px) { .mfilter { gap: 6px; } .mfilter .chip { padding: 10px 9px; font-size: .8rem; } }
 @media (max-width: 760px) { .mfilter .chip { flex: none; padding: 10px 16px; } }
+
+/* ---------- Ana sayfa: kullanım serileri ---------- */
+.useries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.u-card { display: flex; flex-direction: column; }
+.u-card:hover { box-shadow: 0 30px 60px -30px rgba(233,31,37,.45); }
+.u-card__img { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #0d1014; }
+.u-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.u-card:hover .u-card__img img { transform: scale(1.06); }
+.u-card__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,15,0) 55%, rgba(10,12,15,.55)); }
+.u-card__num { position: absolute; z-index: 1; left: 16px; bottom: 12px; font: 700 1.5rem/1 var(--head); color: #fff; letter-spacing: .06em; }
+.u-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
+.u-card__sub { color: var(--brand-ink); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.u-card__body b { font: 700 1.85rem/1.05 var(--head); text-transform: uppercase; margin: 8px 0 10px; }
+.u-card__txt { color: var(--muted); font-size: .92rem; line-height: 1.55; margin-bottom: 16px; }
+.u-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.u-card__tags i { font-style: normal; list-style: none; font-size: .74rem; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c7ced6; }
+.u-card__body em { margin-top: auto; font-style: normal; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.u-card__body em svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.u-card:hover em { color: var(--brand-ink); }
+.u-card:hover em svg { transform: translateX(6px); }
+@media (max-width: 1100px) { .useries { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .useries { grid-template-columns: 1fr; } }

@@ -1,7 +1,7 @@
 /* Pickupsan - site geneli betikler */
 
 // WhatsApp numarası ve e-posta (değişirse sadece burayı güncelleyin)
-var WHATSAPP = '905070633068';
+var WHATSAPP = '905321753501';
 var EMAIL = 'info@pickupsan.com';
 
 /* ---- Menü: kaydırınca koyulaşır, mobilde açılır/kapanır ---- */
@@ -110,24 +110,24 @@ if (mcards.length) {
   });
   mview = document.createElement('div');
   mview.className = 'mview'; mview.setAttribute('role', 'dialog'); mview.setAttribute('aria-modal', 'true');
-  mview.innerHTML = '<div class="mview__bar"><div class="mview__t" lang="en"><small></small><b></b><span></span></div>' +
+  mview.innerHTML = '<div class="mview__bar"><div class="mview__t" lang="en"><small lang="tr"></small><b></b><span></span></div>' +
     '<a class="btn btn--wa mview__wa" target="_blank" rel="noopener">Fiyat sor</a><button class="mview__x" aria-label="Kapat">&times;</button></div>' +
     '<div class="mview__body"><div class="mview__grid"></div><div class="mview__end"><p>Bu araç için <span class="accent">kabin fiyatı</span> alın</p>' +
     '<span style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--ghost mview__page">Model sayfası</a><a class="btn btn--primary mview__quote">Teklif formu</a></span></div></div>';
   document.body.appendChild(mview);
   var mgrid = mview.querySelector('.mview__grid');
   function openModel(card, push) {
-    var d = card.dataset, n = +d.n, list = [], html = '', v = d.brand + ' ' + d.name;
+    var d = card.dataset, n = +d.n, list = [], html = '', v = d.v || (d.brand + ' ' + d.name), dir = d.dir || ('images/modeller/' + d.model);
     for (var i = 1; i <= n; i++) {
-      var base = 'images/modeller/' + d.model + '/' + (i < 10 ? '0' : '') + i;
+      var base = dir + '/' + (i < 10 ? '0' : '') + i;
       list.push({ src: base + '.webp', alt: v + ' kabin ' + i });
       html += '<a href="' + base + '.webp"><img src="' + base + '-k.webp" alt="' + v + ' kabin ' + i + '" loading="lazy"></a>';
     }
     mview.querySelector('.mview__t small').textContent = d.brand;
     mview.querySelector('.mview__t b').textContent = d.name;
     mview.querySelector('.mview__t span').textContent = n + ' fotoğraf';
-    mview.querySelector('.mview__wa').href = 'https://wa.me/905070633068?text=' + encodeURIComponent('Merhaba, ' + v + ' için kabin fiyatı almak istiyorum.');
-    mview.querySelector('.mview__quote').href = 'teklif.html?arac=' + (d.quote || (d.page ? d.page.replace('-kabin.html', '') : 'diger'));
+    mview.querySelector('.mview__wa').href = 'https://wa.me/905321753501?text=' + encodeURIComponent('Merhaba, ' + v + ' için kabin fiyatı almak istiyorum.');
+    mview.querySelector('.mview__quote').href = d.qs ? 'teklif.html?' + d.qs : 'teklif.html?arac=' + (d.quote || (d.page ? d.page.replace('-kabin.html', '') : 'diger'));
     var pg = mview.querySelector('.mview__page'); pg.hidden = !d.page; if (d.page) pg.href = d.page;
     mgrid.innerHTML = html;
     Array.prototype.forEach.call(mgrid.querySelectorAll('a'), function (a, i) { a.onclick = function (e) { e.preventDefault(); openLb(list, i); }; });
