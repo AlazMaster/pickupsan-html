@@ -59,7 +59,11 @@ document.querySelectorAll('[data-finder]').forEach(function (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = form.querySelector('select').value;
-    if (v) window.location.href = v + '-kabin.html';
+    /* seçilen aracın galeri fotoğraflarını aç */
+    var G = { 'ford-ranger': 'ford-ranger', 'ford-raptor': 'modeller', 'toyota-hilux': 'toyota-hilux', 'nissan-navara': 'nissan-navara',
+      'mitsubishi-l200': 'mitsubishi-l200', 'volkswagen-amarok': 'vw-amarok', 'isuzu-d-max': 'isuzu-dmax', 'fiat-fullback': 'fiat-fullback',
+      'mercedes-benz-x-class': 'mercedes-xclass', 'ssangyong-musso-grand': 'musso-grand', 'foton-v9': 'foton-v9', 'foton-g7': 'foton-g7' };
+    if (v) window.location.href = 'galeri.html#' + (G[v] || 'modeller');
   });
 });
 
@@ -113,7 +117,7 @@ if (mcards.length) {
   mview.innerHTML = '<div class="mview__bar"><div class="mview__t" lang="en"><small lang="tr"></small><b></b><span></span></div>' +
     '<a class="btn btn--wa mview__wa" target="_blank" rel="noopener">Fiyat sor</a><button class="mview__x" aria-label="Kapat">&times;</button></div>' +
     '<div class="mview__body"><div class="mview__grid"></div><div class="mview__end"><p>Bu araç için <span class="accent">kabin fiyatı</span> alın</p>' +
-    '<span style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--ghost mview__page">Model sayfası</a><a class="btn btn--primary mview__quote">Teklif formu</a></span></div></div>';
+    '<span style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn--ghost mview__page">Diğer modeller</button><a class="btn btn--primary mview__quote">Teklif formu</a></span></div></div>';
   document.body.appendChild(mview);
   var mgrid = mview.querySelector('.mview__grid');
   function openModel(card, push) {
@@ -128,7 +132,8 @@ if (mcards.length) {
     mview.querySelector('.mview__t span').textContent = n + ' fotoğraf';
     mview.querySelector('.mview__wa').href = 'https://wa.me/905321753501?text=' + encodeURIComponent('Merhaba, ' + v + ' için kabin fiyatı almak istiyorum.');
     mview.querySelector('.mview__quote').href = d.qs ? 'teklif.html?' + d.qs : 'teklif.html?arac=' + (d.quote || (d.page ? d.page.replace('-kabin.html', '') : 'diger'));
-    var pg = mview.querySelector('.mview__page'); pg.hidden = !d.page; if (d.page) pg.href = d.page;
+    mview.querySelector('.mview__page').textContent = d.dir ? 'Diğer seriler' : 'Diğer modeller';
+    lastCard = card;
     mgrid.innerHTML = html;
     Array.prototype.forEach.call(mgrid.querySelectorAll('a'), function (a, i) { a.onclick = function (e) { e.preventDefault(); openLb(list, i); }; });
     mview.querySelector('.mview__body').scrollTop = 0;
@@ -142,6 +147,13 @@ if (mcards.length) {
     else if (!fromPop) history.replaceState(null, '', location.pathname);
   }
   mview.querySelector('.mview__x').onclick = function () { closeModel(); };
+  /* "Diğer modeller": galeriyi kapat, model seçim alanına dön */
+  var lastCard = null;
+  mview.querySelector('.mview__page').onclick = function () {
+    closeModel();
+    var target = (lastCard && (lastCard.closest('section') || lastCard.parentNode)) || document.querySelector('.mgrid, .useries');
+    if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  };
   mcards.forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); openModel(c, true); }); });
   window.addEventListener('popstate', function () { closeLb(); var h = location.hash.slice(1), c = h && document.querySelector('.mcard[data-model="' + h + '"]'); if (c) openModel(c, false); else closeModel(true); });
   var startCard = location.hash && document.querySelector('.mcard[data-model="' + location.hash.slice(1) + '"]');
