@@ -97,12 +97,41 @@ var tx0 = 0;
 lb.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 40) show(idx + (d < 0 ? 1 : -1)); });
 
-/* her galeri kendi fotoğrafları arasında gezinir */
+/* her galeri kendi (görünen) fotoğrafları arasında gezinir */
 document.querySelectorAll('.gallery').forEach(function (g) {
-  var links = Array.prototype.slice.call(g.querySelectorAll('[data-lightbox]'));
-  var linkList = links.map(function (a) { return { src: a.href, alt: a.querySelector('img').alt }; });
-  links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(linkList, i); }); });
+  g.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-lightbox]'); if (!a) return;
+    e.preventDefault();
+    var vis = Array.prototype.filter.call(g.querySelectorAll('[data-lightbox]'), function (x) { return !x.hidden; });
+    openLb(vis.map(function (x) { return { src: x.href, alt: x.querySelector('img').alt }; }), vis.indexOf(a));
+  });
 });
+
+/* ---- Kurumsal: kategori süzgeci ve "daha fazla göster" ---- */
+var kg = document.querySelector('.kgallery');
+if (kg) {
+  var kItems = Array.prototype.slice.call(kg.querySelectorAll('a')), kLimit = +kg.dataset.limit || 24, kCat = '', kAll = false;
+  var kMore = document.querySelector('.kmore');
+  function kRender() {
+    var shown = 0;
+    kItems.forEach(function (a) {
+      var ok = !kCat || a.dataset.cat === kCat;
+      if (ok && !kCat && !kAll && shown >= kLimit) ok = false;
+      a.hidden = !ok; if (ok) shown++;
+    });
+    var rest = kCat || kAll ? 0 : kItems.length - shown;
+    kMore.hidden = rest <= 0;
+    kMore.querySelector('button').textContent = 'Daha fazla göster (' + rest + ')';
+  }
+  document.querySelectorAll('.kfilter .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('.kfilter .chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+      kCat = c.dataset.k; kRender();
+    });
+  });
+  kMore.querySelector('button').addEventListener('click', function () { kAll = true; kRender(); });
+  kRender();
+}
 
 /* ---- Galeri: marka / model ---- */
 var mcards = Array.prototype.slice.call(document.querySelectorAll('.mcard'));

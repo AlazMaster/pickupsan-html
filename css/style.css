@@ -457,3 +457,10 @@ a.info-item:hover { border-color: var(--brand); }
 .u-card:hover em svg { transform: translateX(6px); }
 @media (max-width: 1100px) { .useries { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .useries { grid-template-columns: 1fr; } }
+
+/* ---------- Kurumsal: kurum çalışmaları ---------- */
+.kfilter .chip span { opacity: .6; font-weight: 500; margin-left: 4px; }
+.kfilter .chip.active span { opacity: .85; }
+.gallery a[hidden] { display: none; }
+.kmore { text-align: center; margin-top: 32px; }
+.kmore[hidden] { display: none; }
