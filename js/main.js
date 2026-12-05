@@ -97,9 +97,12 @@ var tx0 = 0;
 lb.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 40) show(idx + (d < 0 ? 1 : -1)); });
 
-var links = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
-var linkList = links.map(function (a) { return { src: a.href, alt: a.querySelector('img').alt }; });
-links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(linkList, i); }); });
+/* her galeri kendi fotoğrafları arasında gezinir */
+document.querySelectorAll('.gallery').forEach(function (g) {
+  var links = Array.prototype.slice.call(g.querySelectorAll('[data-lightbox]'));
+  var linkList = links.map(function (a) { return { src: a.href, alt: a.querySelector('img').alt }; });
+  links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(linkList, i); }); });
+});
 
 /* ---- Galeri: marka / model ---- */
 var mcards = Array.prototype.slice.call(document.querySelectorAll('.mcard'));
